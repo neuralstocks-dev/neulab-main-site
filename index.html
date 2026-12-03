@@ -117,6 +117,8 @@ nav{position:sticky;top:0;z-index:200;border-bottom:1px solid var(--line);backgr
 .card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem}
 .card-name{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:600}
 .card-live{display:flex;align-items:center;gap:.4rem;font-family:'IBM Plex Mono',monospace;font-size:.62rem;color:var(--online);letter-spacing:.08em}
+.card-beta{color:var(--amber)}
+.card-beta .status-dot{background:var(--amber);box-shadow:0 0 8px var(--amber)}
 .card-tagline{font-size:.85rem;color:var(--muted);margin-bottom:1rem;flex:1}
 .card-cat{font-family:'IBM Plex Mono',monospace;font-size:.65rem;color:var(--amber);letter-spacing:.06em;text-transform:uppercase}
 .card-badges{display:flex;gap:.4rem;margin-bottom:.75rem;flex-wrap:wrap}
@@ -192,7 +194,7 @@ var PRODUCTS = [
   { id: 'casefile', name: 'Case File', url: 'https://intelreport.neulab.xyz', tagline: 'Intelligence research workbench — evidence-grounded subject reports', description: 'A research workbench that ingests recent news and generates evidence-grounded subject reports — built for monitoring and risk-signal tracking.', category: 'Work & Productivity', tags: ['llm', 'auto'] },
   { id: 'linkdeck', name: 'LinkDeck', url: 'https://linkdeck.neulab.xyz', tagline: 'Secure document sharing with real-time tracking', description: 'A DocSend alternative built for Southeast Asia — share PDFs with email gates, track page-by-page viewer analytics, get Telegram alerts, and unlock AI document intelligence. Bilingual EN/ID.', category: 'Work & Productivity', tags: ['llm', 'auto'] },
   { id: 'storefront', name: 'Storefront AI', url: 'https://storefront.neulab.xyz', tagline: 'Paste your business, get a designed page', description: 'Paste your business description and get an industry-tuned landing page in minutes — layout, palette, and copy generated and deployed automatically. Free to try, no account needed.', category: 'Work & Productivity', tags: ['llm', 'auto'] },
-  { id: 'telusur', name: 'Telusur', url: 'https://telusur.neulab.xyz', tagline: 'AI thesis copilot for Indonesian students — every citation traceable', description: 'A research copilot for skripsi, tesis, and disertasi in Indonesia. Students write their own guided inputs first; drafts cite only verified sources they picked, every AI contribution is tracked, and a shareable AI-use report goes to their supervisor. Also covers questionnaires, statistics, defense practice, and campus-formatted .docx export. Free to start.', category: 'Work & Productivity', tags: ['llm'] },
+  { id: 'telusur', name: 'Telusur', url: 'https://telusur.neulab.xyz', tagline: 'AI thesis copilot for Indonesian students — every citation traceable', description: 'A research copilot for skripsi, tesis, and disertasi in Indonesia. Students write their own guided inputs first; drafts cite only verified sources they picked, every AI contribution is tracked, and a shareable AI-use report goes to their supervisor. Also covers questionnaires, statistics, defense practice, and campus-formatted .docx export. Free to start.', category: 'Work & Productivity', tags: ['llm'], status: 'beta' },
   { id: 'webdev', name: 'Web Design Studio', url: '#agency', tagline: 'Modern websites for businesses — see our work', description: 'Custom-built and redesigned websites for businesses across Southeast Asia — fast, modern, and designed to convert.', category: 'Work & Productivity', tags: [] },
   { id: 'neural-stocks', name: 'Neural Stock Intelligence', url: 'https://stock.neulab.xyz', tagline: 'AI-powered equity research for retail investors', description: 'LLM-driven stock analysis and signal generation for retail investors, with a horizon-resolved scorecard tracking every call it makes.', category: 'Finance & Trading', tags: ['llm'] },
   { id: 'yardline', name: 'Yardline', url: 'https://yardline.neulab.xyz', tagline: 'Matched, not just listed', description: 'An AI marketplace that matches verified buyers and sellers of used industrial and construction machinery, then gets out of the way.', category: 'Finance & Trading', tags: ['llm'] },
@@ -313,7 +315,7 @@ function Products() {
     h('div', { className: 'container' },
       h('div', { className: 'eyebrow' }, '// PRODUCT_INDEX'),
       h('h2', { className: 'section-title' }, 'Live systems'),
-      h('p', { className: 'section-sub' }, 'Every product below is deployed, revenue-tracked, and used by real people today. Filter by category, or click a card for details.'),
+      h('p', { className: 'section-sub' }, 'Every LIVE product below is deployed, revenue-tracked, and used by real people today. BETA products are open to early users before paid launch. Filter by category, or click a card for details.'),
       h('div', { className: 'cat-tabs' },
         CATEGORIES.map(function (cat) {
           return h('button', {
@@ -333,7 +335,9 @@ function Products() {
               h('span', { className: 'card-name' }, p.name),
               isInternal
                 ? h('span', { className: 'card-live mono' }, 'VIEW WORK →')
-                : h('span', { className: 'card-live' }, h('span', { className: 'status-dot' }), 'LIVE')
+                : p.status === 'beta'
+                  ? h('span', { className: 'card-live card-beta' }, h('span', { className: 'status-dot' }), 'BETA')
+                  : h('span', { className: 'card-live' }, h('span', { className: 'status-dot' }), 'LIVE')
             ),
             h('p', { className: 'card-tagline' }, p.tagline),
             p.tags.length > 0 ? h('div', { className: 'card-badges' },
