@@ -255,6 +255,7 @@ function Nav() {
       h('div', { className: 'nav-links' },
         h('a', { href: '#products' }, 'PRODUCTS'),
         h('a', { href: '#agency' }, 'AGENCY'),
+        h('a', { href: '#ai-agents' }, 'AI_AGENTS'),
         h('a', { href: '#why-us' }, 'WHY_US'),
         h('a', { href: '#contact', className: 'nav-cta' }, 'CONNECT →')
       )
@@ -389,6 +390,34 @@ function Agency() {
   );
 }
 
+function SocialAgents() {
+  var points = [
+    { n: '01', t: 'Posts every day, by itself', d: 'AI agents write, design and schedule posts for each NeuLab product on its own social accounts, every day, with no one pressing publish.' },
+    { n: '02', t: 'One agent per brand', d: 'Each product has its own account agent that keeps its voice, its topics and its posting calendar, so every brand stays consistent.' },
+    { n: '03', t: 'Built for your company too', d: 'The same setup can promote your products and build brand awareness: a steady social presence without a full-time content team.' }
+  ];
+  return h('section', { className: 'section', id: 'ai-agents' },
+    h('div', { className: 'container' },
+      h('div', { className: 'eyebrow' }, '// AI_AGENTS_AT_WORK'),
+      h('h2', { className: 'section-title' }, 'Our social media runs on AI agents'),
+      h('p', { className: 'section-sub' }, 'Every NeuLab product posts on social media daily, on autopilot. Step into the live 3D office to watch the agents that keep every post on schedule: a working demo of how AI agents can automate a company\u2019s social media presence.'),
+      h('div', { className: 'why-grid' },
+        points.map(function (it) {
+          return h('div', { key: it.n, className: 'why-card' },
+            h('div', { className: 'why-num mono' }, it.n),
+            h('h3', null, it.t),
+            h('p', null, it.d)
+          );
+        })
+      ),
+      h('div', { style: { marginTop: '2rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' } },
+        h('a', { href: 'https://office.neulab.xyz', target: '_blank', rel: 'noopener', className: 'btn btn-primary' }, 'VISIT THE AI OFFICE \u2192'),
+        h('a', { href: '#contact', className: 'btn btn-outline' }, 'AUTOMATE YOUR SOCIAL MEDIA')
+      )
+    )
+  );
+}
+
 function WhyUs() {
   var items = [
     { n: '01', t: 'We ship, not pitch', d: 'Every product listed above is live today. No decks, no vaporware — you can open the link right now.' },
@@ -471,6 +500,7 @@ function App() {
     h(Hero),
     h(Products),
     h(Agency),
+    h(SocialAgents),
     h(WhyUs),
     h(Contact),
     h(Footer)
