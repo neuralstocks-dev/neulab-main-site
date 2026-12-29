@@ -146,6 +146,19 @@ nav{position:sticky;top:0;z-index:200;border-bottom:1px solid var(--line);backgr
 .why-card h3{font-size:1rem;margin-bottom:.5rem}
 .why-card p{font-size:.85rem;color:var(--muted)}
 
+/* JENNY REPORTS */
+.report{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:3rem;align-items:center;margin-top:4rem}
+.report-copy h3{font-size:clamp(1.35rem,2.6vw,1.75rem);margin-bottom:1rem}
+.report-copy p{color:#9DB3BC;font-size:.95rem;line-height:1.75;margin-bottom:1rem}
+.tg{background:#0E1621;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tg-head{display:flex;align-items:center;gap:.75rem;padding:.8rem 1rem;background:#17212B}
+.tg-avatar{flex:none;width:38px;height:38px;border-radius:50%;background:#B65FA8;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700}
+.tg-name{font-weight:600;font-size:.92rem;line-height:1.3}
+.tg-meta{font-size:.75rem;color:#8CA3B3}
+.tg-body{height:480px;overflow-y:auto;padding:1rem;scrollbar-width:thin;scrollbar-color:#33475A transparent}
+.tg-body:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+.tg-msg{background:#1E2C3A;border-radius:4px 14px 14px 14px;padding:.85rem 1rem;font-size:.82rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+
 /* CONTACT */
 .contact-box{border:1px solid var(--line);border-radius:14px;padding:3rem;text-align:center;background:var(--panel)}
 .contact-box h2{margin-bottom:.75rem}
@@ -162,6 +175,7 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2rem}
 @media(max-width:860px){
   .product-grid{grid-template-columns:1fr 1fr}
   .why-grid{grid-template-columns:1fr}
+  .report{grid-template-columns:minmax(0,1fr);gap:2rem;margin-top:3rem}
   .nav-links{display:none}
   .radar-wrap{width:260px;height:260px}
   .r1{inset:0}.r2{inset:28px}.r3{inset:56px}.r4{inset:84px}
@@ -390,6 +404,81 @@ function Agency() {
   );
 }
 
+var JENNY_REPORT = [
+  '📋 SAMPLE — Jenny Reports',
+  'Sent: 21:45 SGT · Tue 29 Dec 2026',
+  'Total: 29/29 posts sent ✅',
+  '',
+  '06:00 @neuraldakwah TikTok carousel · 5 adab harian · other · ✅',
+  '07:00 @telusurskripsi TikTok carousel · Bab 2 & metodologi · ABT · ✅',
+  '07:30 @duitpintarwebid TikTok carousel · Kuis finansial · other · ✅',
+  '08:00 @whiskerwisetiktok TikTok carousel · Healthy/stressed/happy signs · ABT · ✅',
+  '08:30 @neuralstockintelligence TikTok carousel · 5 Emotions / FOMO · other · ✅',
+  '09:00 @neuralmelodies TikTok carousel · Expectation vs Reality traffic · other · ✅',
+  '09:30 @kayla.rayne95 TikTok carousel · Singer life · ABT · ✅',
+  '09:30 eriadrian LinkedIn article · Hallucinated citations · ABT · ✅',
+  '10:00 @lahiyajugaya.id TikTok carousel · Barang cuma 10 ribu · other · ✅',
+  '12:30 @neuralmelodies TikTok + @toonloopdaily YouTube video · One More Game · ABT · Minecraft · ✅',
+  '12:30 @lancar.ngomong TikTok carousel · Pronunciation · ABT · ✅',
+  '12:45 @neuralmelodiesnotes Instagram Reel · One More Game · ABT · Minecraft · ✅',
+  '13:00 @trendpulse-new YouTube video · CellGemma cancer cells · ABT · Remotion/Three.js · ✅',
+  '17:00 @nutriscanid YouTube video · Kolesterol naik diam-diam · ABT · Claymation · ✅',
+  '17:20 @neuralmelodiesnotes Instagram Reel · Kolesterol · ABT · Claymation · ✅',
+  '17:30 eriadrian LinkedIn article · AI/tech + Neulab · other · ✅',
+  '18:00 @kidstocksdaily YouTube video · Practice stocks fake coins · ABT · Toys 3D · ✅',
+  '18:00 @neuraldakwah TikTok carousel · Verifikasi quote / Waraqah · ABT · ✅',
+  '18:40 @neuralmelodiesnotes Instagram Reel · KidStocks · ABT · Toys 3D · ✅',
+  '19:00 @lancar.ngomong TikTok + @lancarngomong YouTube video · Percakapan · ABT · Story Cartoon · ✅',
+  '19:20 @neuralmelodiesnotes Instagram Reel · Lancar · ABT · Story Cartoon · ✅',
+  '20:00 @telusurskripsi TikTok + YouTube video · Bab 2 · ABT · Paper World · ✅',
+  '20:00 @duitpintarwebid TikTok carousel · Bedah emiten · other · ✅',
+  '20:00 @whiskerwisetiktok TikTok carousel · Cat quiz · other · ✅',
+  '20:00 @lahiyajugaya.id TikTok carousel · Utang & gaya hidup · other · ✅',
+  '20:40 @neuralmelodiesnotes Instagram Reel · Telusur · ABT · Paper World · ✅',
+  '21:00 @neuralmelodies TikTok carousel · Dads trilogy · other · ✅',
+  '21:30 @neuralstockintelligence TikTok carousel · Bull vs Bear · other · ✅',
+  '21:30 @kayla.rayne95 TikTok carousel · Letter to younger girl · other · ✅',
+  '',
+  'Failures: none',
+  '',
+  '🎨 Style distribution',
+  'Today (6 videos): Minecraft 1 · Claymation 1 · Toys 3D 1 · Story Cartoon 1 · Paper World 1 · Remotion/Three.js 1',
+  'This week: Flat Explainer 4 · Stickman 3D 1 · Minecraft 1 · Claymation 1 · Toys 3D 1 · Story Cartoon 1 · Paper World 1 · Remotion/Three.js 2',
+  'YTD: Flat Explainer 8 · Stickman 3D 2 · Comic Halftone 1 · Minecraft 1 · Claymation 1 · Toys 3D 1 · Story Cartoon 1 · Paper World 1 · Remotion/Three.js 2',
+  '',
+  'Per channel (today / week / YTD)',
+  'ToonLoop: Minecraft / Minecraft+Stickman 3D / Stickman 3D 2, Comic Halftone 1, Minecraft 1',
+  'NutriScan: Claymation / Claymation+Flat / Flat 2, Claymation 1',
+  'KidStocks: Toys 3D / Toys 3D+Flat / Flat 2, Toys 3D 1',
+  'Lancar: Story Cartoon / Story Cartoon+Flat / Flat 2, Story Cartoon 1',
+  'Telusur: Paper World / Paper World+Flat / Flat 2, Paper World 1',
+  'TrendPulse: Remotion/Three.js / Remotion 2 / Remotion 2'
+].join('\n');
+
+function JennyReports() {
+  return h('div', { className: 'report', id: 'jenny-reports' },
+    h('div', { className: 'report-copy' },
+      h('h3', null, 'Jenny Reports: every post accounted for, every night'),
+      h('p', null, 'Jenny Reports is a daily accountability report delivered every night at 21:45 Singapore time to a private Telegram channel. In one scannable message on his phone, Joe sees exactly what his social media operation published that day across TikTok, YouTube, Instagram and LinkedIn.'),
+      h('p', null, 'All 29 posts are there, each with its time, account, platform, content type, topic, format (ABT or other), animation style and verified sent status. Any failures are listed separately, so nothing is hidden.'),
+      h('p', null, 'It also tracks style distribution, overall and per channel, for today, this week and year to date. That makes it possible to keep animation styles balanced, avoid repetition, compare ABT against other formats, and improve future content from real data rather than guesswork.'),
+      h('p', null, 'In short, it turns a high-volume automated operation into something transparent, measurable and trustworthy.')
+    ),
+    h('div', { className: 'tg' },
+      h('div', { className: 'tg-head' },
+        h('div', { className: 'tg-avatar', 'aria-hidden': 'true' }, 'J'),
+        h('div', null,
+          h('div', { className: 'tg-name' }, 'Jenny Reports'),
+          h('div', { className: 'tg-meta' }, 'Sample report on Telegram')
+        )
+      ),
+      h('div', { className: 'tg-body', tabIndex: 0, role: 'region', 'aria-label': 'Sample Jenny Reports message' },
+        h('div', { className: 'tg-msg' }, JENNY_REPORT)
+      )
+    )
+  );
+}
+
 function SocialAgents() {
   var points = [
     { n: '01', t: 'Posts every day, by itself', d: 'AI agents write, design and schedule posts for each NeuLab product on its own social accounts, every day, with no one pressing publish.' },
@@ -413,7 +502,8 @@ function SocialAgents() {
       h('div', { style: { marginTop: '2rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' } },
         h('a', { href: 'https://office.neulab.xyz', target: '_blank', rel: 'noopener', className: 'btn btn-primary' }, 'VISIT THE AI OFFICE \u2192'),
         h('a', { href: '#contact', className: 'btn btn-outline' }, 'AUTOMATE YOUR SOCIAL MEDIA')
-      )
+      ),
+      h(JennyReports)
     )
   );
 }
