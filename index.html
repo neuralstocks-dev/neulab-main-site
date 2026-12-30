@@ -65,6 +65,8 @@ nav{position:sticky;top:0;z-index:200;border-bottom:1px solid var(--line);backgr
 .nav-links a:hover{color:var(--cyan)}
 .nav-cta{border:1px solid var(--cyan);color:var(--cyan)!important;padding:.45rem 1.1rem;border-radius:4px;transition:background .2s,box-shadow .2s}
 .nav-cta:hover{background:var(--cyan-dim);box-shadow:0 0 16px rgba(56,225,232,0.25)}
+.nav-toggle{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--text);cursor:pointer;align-items:center;justify-content:center;padding:0}
+.nav-toggle svg{width:20px;height:20px}
 
 /* HERO */
 .hero{padding:6rem 0 5rem;text-align:center;position:relative}
@@ -176,7 +178,11 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2rem}
   .product-grid{grid-template-columns:1fr 1fr}
   .why-grid{grid-template-columns:1fr}
   .report{grid-template-columns:minmax(0,1fr);gap:2rem;margin-top:3rem}
-  .nav-links{display:none}
+  .nav-toggle{display:flex}
+  .nav-links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:.5rem 1.25rem 1.25rem;background:#05080c;border-bottom:1px solid var(--line)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.9rem 0;border-bottom:1px solid var(--line);font-size:.9rem}
+  .nav-links a.nav-cta{margin-top:1rem;border:1px solid var(--cyan);text-align:center;padding:.8rem 1rem}
   .radar-wrap{width:260px;height:260px}
   .r1{inset:0}.r2{inset:28px}.r3{inset:56px}.r4{inset:84px}
 }
@@ -260,18 +266,29 @@ function RadarSignature() {
 }
 
 function Nav() {
+  var openState = useState(false);
+  var open = openState[0], setOpen = openState[1];
+  function close() { setOpen(false); }
   return h('nav', null,
     h('div', { className: 'container nav-inner' },
       h('a', { href: '#', className: 'nav-brand' },
         h('div', { className: 'nav-logo-mark' }, 'N'),
         h('span', { className: 'nav-brand-name' }, 'Neulab Inc.')
       ),
-      h('div', { className: 'nav-links' },
-        h('a', { href: '#products' }, 'PRODUCTS'),
-        h('a', { href: '#agency' }, 'AGENCY'),
-        h('a', { href: '#ai-agents' }, 'AI_AGENTS'),
-        h('a', { href: '#why-us' }, 'WHY_US'),
-        h('a', { href: '#contact', className: 'nav-cta' }, 'CONNECT →')
+      h('button', {
+        type: 'button', className: 'nav-toggle', 'aria-label': open ? 'Close menu' : 'Open menu',
+        'aria-expanded': open, 'aria-controls': 'nav-links', onClick: function () { setOpen(!open); }
+      },
+        h('svg', { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round' },
+          open ? h('path', { d: 'M6 6l12 12M18 6L6 18' }) : h('path', { d: 'M4 7h16M4 12h16M4 17h16' })
+        )
+      ),
+      h('div', { id: 'nav-links', className: 'nav-links' + (open ? ' open' : '') },
+        h('a', { href: '#products', onClick: close }, 'PRODUCTS'),
+        h('a', { href: '#agency', onClick: close }, 'AGENCY'),
+        h('a', { href: '#ai-agents', onClick: close }, 'AI_AGENTS'),
+        h('a', { href: '#why-us', onClick: close }, 'WHY_US'),
+        h('a', { href: '#contact', className: 'nav-cta', onClick: close }, 'CONNECT →')
       )
     )
   );
