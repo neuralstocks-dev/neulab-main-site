@@ -215,6 +215,7 @@ var PRODUCTS = [
   { id: 'casefile', name: 'Case File', url: 'https://intelreport.neulab.xyz', tagline: 'Intelligence research workbench — evidence-grounded subject reports', description: 'A research workbench that ingests recent news and generates evidence-grounded subject reports — built for monitoring and risk-signal tracking.', category: 'Work & Productivity', tags: ['llm', 'auto'] },
   { id: 'linkdeck', name: 'LinkDeck', url: 'https://linkdeck.neulab.xyz', tagline: 'Secure document sharing with real-time tracking', description: 'A DocSend alternative built for Southeast Asia — share PDFs with email gates, track page-by-page viewer analytics, get Telegram alerts, and unlock AI document intelligence. Bilingual EN/ID.', category: 'Work & Productivity', tags: ['llm', 'auto'] },
   { id: 'jennyoffice', name: "Jenny's Office", url: 'https://office.neulab.xyz', tagline: 'A live 3D office where AI agents run our social media', description: 'Walk through a 3D office of three floors plus a basement gym and game room, and watch the AI agents that keep every NeuLab social media post on schedule, in real time (Singapore time). A working demo of the automation we can build for your company.', category: 'Work & Productivity', tags: ['auto'] },
+  { id: 'llmstats', name: 'LLMStats', url: 'https://llmstats.neulab.xyz', tagline: 'Dashboard design: many data sources, one clear screen', description: 'A showcase of our dashboard design. Spend, balances, requests, tokens, models and API keys from several AI accounts come together on one screen, with side-by-side account panels, daily trends, token mix, a forecast of when each balance runs out, and detail on every key. Filter by date range, account or metric. The open demo uses made-up data. We can design the same for your business data.', category: 'Work & Productivity', tags: ['auto'], status: 'demo' },
   { id: 'storefront', name: 'Storefront AI', url: 'https://storefront.neulab.xyz', tagline: 'Paste your business, get a designed page', description: 'Paste your business description and get an industry-tuned landing page in minutes — layout, palette, and copy generated and deployed automatically. Free to try, no account needed.', category: 'Work & Productivity', tags: ['llm', 'auto'] },
   { id: 'telusur', name: 'Telusur', url: 'https://telusur.neulab.xyz', tagline: 'AI thesis copilot for Indonesian students — every citation traceable', description: 'A research copilot for skripsi, tesis, and disertasi in Indonesia. Students write their own guided inputs first; drafts cite only verified sources they picked, every AI contribution is tracked, and a shareable AI-use report goes to their supervisor. Also covers questionnaires, statistics, defense practice, and campus-formatted .docx export. Free to start.', category: 'Work & Productivity', tags: ['llm'], status: 'live' },
   { id: 'webdev', name: 'Web Design Studio', url: '#agency', tagline: 'Modern websites for businesses — see our work', description: 'Custom-built and redesigned websites for businesses across Southeast Asia — fast, modern, and designed to convert.', category: 'Work & Productivity', tags: [] },
@@ -350,7 +351,7 @@ function Products() {
     h('div', { className: 'container' },
       h('div', { className: 'eyebrow' }, '// PRODUCT_INDEX'),
       h('h2', { className: 'section-title' }, 'Live systems'),
-      h('p', { className: 'section-sub' }, 'Every LIVE product below is deployed, revenue-tracked, and used by real people today. BETA products are open to early users before paid launch. Filter by category, or click a card for details.'),
+      h('p', { className: 'section-sub' }, 'Every LIVE product below is deployed, revenue-tracked, and used by real people today. BETA products are open to early users before paid launch. DEMO products show our work with sample data. Filter by category, or click a card for details.'),
       h('div', { className: 'cat-tabs' },
         CATEGORIES.map(function (cat) {
           return h('button', {
@@ -372,7 +373,9 @@ function Products() {
                 ? h('span', { className: 'card-live mono' }, 'VIEW WORK →')
                 : p.status === 'beta'
                   ? h('span', { className: 'card-live card-beta' }, h('span', { className: 'status-dot' }), 'BETA')
-                  : h('span', { className: 'card-live' }, h('span', { className: 'status-dot' }), 'LIVE')
+                  : p.status === 'demo'
+                    ? h('span', { className: 'card-live card-beta' }, h('span', { className: 'status-dot' }), 'DEMO')
+                    : h('span', { className: 'card-live' }, h('span', { className: 'status-dot' }), 'LIVE')
             ),
             h('p', { className: 'card-tagline' }, p.tagline),
             p.tags.length > 0 ? h('div', { className: 'card-badges' },
@@ -585,7 +588,8 @@ function Footer() {
     ['DoubleFit', 'https://doublefit.racketfit.uk/'],
     ['Streakle', 'https://streakle.neulab.xyz'],
     ['Denawalk', 'https://denawalk.neulab.xyz'],
-    ["Jenny's Office", 'https://office.neulab.xyz']
+    ["Jenny's Office", 'https://office.neulab.xyz'],
+    ['LLMStats', 'https://llmstats.neulab.xyz']
   ];
   return h('footer', null,
     h('div', { className: 'container' },
