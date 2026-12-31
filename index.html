@@ -161,6 +161,13 @@ nav{position:sticky;top:0;z-index:200;border-bottom:1px solid var(--line);backgr
 .tg-body:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
 .tg-msg{background:#1E2C3A;border-radius:4px 14px 14px 14px;padding:.85rem 1rem;font-size:.82rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
 
+/* DASHBOARD SHOWCASE */
+.dash-shot{margin-bottom:2rem}
+.dash-shot a{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0C1116;transition:border-color .25s,box-shadow .25s}
+.dash-shot a:hover,.dash-shot a:focus-visible{border-color:var(--cyan);box-shadow:0 12px 40px rgba(56,225,232,0.12);outline:none}
+.dash-shot img{display:block;width:100%;height:auto}
+.dash-shot figcaption{font-size:.8rem;color:#9DB3BC;margin-top:.75rem}
+
 /* CONTACT */
 .contact-box{border:1px solid var(--line);border-radius:14px;padding:3rem;text-align:center;background:var(--panel)}
 .contact-box h2{margin-bottom:.75rem}
@@ -426,6 +433,43 @@ function Agency() {
   );
 }
 
+function DashboardShowcase() {
+  var points = [
+    { n: '01', t: 'Many sources, one screen', d: 'Balances, spend, requests, tokens, models and API keys from separate accounts, brought together so you never have to compare browser tabs.' },
+    { n: '02', t: 'The answer first', d: 'The number that matters is the biggest thing on the page. Trends, breakdowns and full tables sit below it for when you need the detail.' },
+    { n: '03', t: 'Forecasts that explain themselves', d: 'See when each balance is likely to run out, how reliable that date is, and the reasoning behind it.' }
+  ];
+  return h('section', { className: 'section', id: 'dashboards' },
+    h('div', { className: 'container' },
+      h('div', { className: 'eyebrow' }, '// DASHBOARD_DESIGN'),
+      h('h2', { className: 'section-title' }, 'Many data sources, one clear dashboard'),
+      h('p', { className: 'section-sub' }, 'LLMStats is the dashboard we designed to track our own AI spending across several accounts. We can design one like it around your business data.'),
+      h('figure', { className: 'dash-shot' },
+        h('a', { href: 'https://llmstats.neulab.xyz', target: '_blank', rel: 'noopener' },
+          h('picture', null,
+            h('source', { media: '(max-width:560px)', srcSet: '/dashboard-mobile.webp', width: 1000, height: 1406 }),
+            h('img', { loading: 'lazy', src: '/dashboard.webp', width: 2240, height: 1731, alt: 'LLMStats dashboard: combined balance and daily spend for two accounts, with side-by-side panels showing each account\u2019s balance, usage and forecast run-out date' })
+          )
+        ),
+        h('figcaption', null, 'LLMStats demo. All accounts and numbers shown are made up.')
+      ),
+      h('div', { className: 'why-grid' },
+        points.map(function (it) {
+          return h('div', { key: it.n, className: 'why-card' },
+            h('div', { className: 'why-num mono' }, it.n),
+            h('h3', null, it.t),
+            h('p', null, it.d)
+          );
+        })
+      ),
+      h('div', { style: { marginTop: '2rem', display: 'flex', gap: '1rem', flexWrap: 'wrap' } },
+        h('a', { href: 'https://llmstats.neulab.xyz', target: '_blank', rel: 'noopener', className: 'btn btn-primary' }, 'OPEN THE DEMO \u2192'),
+        h('a', { href: '#contact', className: 'btn btn-outline' }, 'GET A DASHBOARD')
+      )
+    )
+  );
+}
+
 var JENNY_REPORT = [
   '📋 SAMPLE — Jenny Reports',
   'Sent: 21:45 SGT · Tue 29 Dec 2026',
@@ -615,6 +659,7 @@ function App() {
     h(Hero),
     h(Products),
     h(Agency),
+    h(DashboardShowcase),
     h(SocialAgents),
     h(WhyUs),
     h(Contact),
